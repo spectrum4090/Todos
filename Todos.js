@@ -37,7 +37,13 @@ function onTodoStatusChange(checkboxId, labelId) {
     let checkboxElement = document.getElementById(checkboxId);
     let labelElement = document.getElementById(labelId);
 
-    labelElement.classList.toggle("checked");
+        let todoUniqueNo = Number(checkboxId.replace("checkbox", ""));
+    let todo = todoList.find(each => each.uniqueNo === todoUniqueNo);
+    if (todo) {
+        todo.isChecked = checkboxElement.checked;
+        labelElement.classList.toggle("checked", todo.isChecked);
+        saveTodoListToLocalStorage();
+    }
 }
 
 function onDeleteTodo(todoId) {
